@@ -13,9 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the APK
-        run: curl -fL --retry 3 -o LIFEOS-1.0.5.apk "https://temp.sh/REYAu/LIFEOS-debug.apk"
+        run: curl -fL --retry 3 -X POST -o LIFEOS-1.0.5.apk "https://temp.sh/REYAu/LIFEOS-debug.apk"
       - name: Check the file
-        run: ls -l LIFEOS-1.0.5.apk && sha256sum LIFEOS-1.0.5.apk
+        run: |
+          ls -l LIFEOS-1.0.5.apk
+          echo "0f8eff81dde7e056501033daa19df7450ec830fd31d615e376585831a7f5e748  LIFEOS-1.0.5.apk" | sha256sum -c -
       - name: Add the asset to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
